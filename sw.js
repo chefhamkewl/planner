@@ -1,6 +1,6 @@
 // Keeps a copy of the app on the device so it opens without internet.
 // Change the number below whenever any file changes, so devices pick up the new version.
-const CACHE = 'planner-1';
+const CACHE = 'planner-2';
 const FILES = ['./', 'style.css', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));

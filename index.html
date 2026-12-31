@@ -66,6 +66,26 @@
     <button id="again" hidden></button>
     <div id="lift"></div>
     <div id="cardio"></div>
+    <div class="strip" id="heart">
+      <span>Heart rate</span>
+      <label>Average <input data-k="hra" class="u" inputmode="decimal" autocomplete="off"></label>
+      <label>Lowest <input data-k="hrl" class="u" inputmode="decimal" autocomplete="off"></label>
+      <label>Highest <input data-k="hrh" class="u" inputmode="decimal" autocomplete="off"></label>
+      <button id="health">Paste from Health</button>
+      <label class="wide" id="hbox" hidden>Paste here <input id="hpaste" autocomplete="off" placeholder="Touch and hold, then tap Paste"></label>
+    </div>
+    <details>
+      <summary>Set up Apple Health (once)</summary>
+      <ol>
+        <li>Open the Shortcuts app, tap +, and name it Planner heart rate.</li>
+        <li>Add <b>Find Health Samples</b>. Set Type to Heart Rate, and Start Date to “is today”. Leave Limit off.</li>
+        <li>Add <b>Get Details of Health Sample</b>. Choose Value.</li>
+        <li>Add <b>Combine Text</b>. Choose New Lines.</li>
+        <li>Add <b>Copy to Clipboard</b>.</li>
+        <li>Run it and allow it to read your heart rate. Then come back here and tap Paste from Health.</li>
+      </ol>
+      <p>For one workout only, set Start Date to “is in the last 1 hour” and run it right after.</p>
+    </details>
     <div class="strip">
       <span>Rate workout</span><div class="rate" data-r="rate"></div>
       <label>Weight after <input data-k="wt2" class="u" inputmode="decimal"></label>

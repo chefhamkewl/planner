@@ -96,6 +96,34 @@ $('again').onclick = () => {
   toast('Exercises copied', () => { const o = read(day); put.forEach(k => { if (o[k] === from[k]) delete o[k]; }); write(day, o); open(day); });
 };
 
+// ---------- Heart rate copied from Apple Health by the Shortcuts app: one reading per line ----------
+const HR = ['hra', 'hrl', 'hrh'];
+function readings(text) {
+  const parts = String(text).split(/[\r\n;]+|,\s+/).map(s => s.trim()).filter(Boolean);
+  const nums = parts.map(s => { const m = s.match(/^(\d{2,3}(?:[.,]\d+)?)\s*(?:bpm|count\/min)?$/i); return m ? parseFloat(m[1].replace(',', '.')) : NaN; });
+  return nums.length && nums.every(n => n >= 20 && n <= 260) ? nums : null;
+}
+function heart(text) {
+  const n = readings(text);
+  if (!n) { toast(String(text).trim() ? 'That is not heart rate from Health. Run the shortcut, then paste again.' : 'Nothing copied. Run the shortcut first; Health may have no heart rate for that time.'); return false; }
+  const day = cur, before = HR.map(k => D[k]);
+  const now3 = [n.reduce((a, b) => a + b) / n.length, n.reduce((a, b) => Math.min(a, b)), n.reduce((a, b) => Math.max(a, b))].map(v => String(Math.round(v)));
+  HR.forEach((k, i) => D[k] = now3[i]);
+  if (!write(cur, D)) return false;
+  fill($('heart')); week();
+  toast(`Heart rate added to ${parse(day).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}`, () => {
+    const o = read(day); HR.forEach((k, i) => { if (o[k] === now3[i]) o[k] = before[i]; }); write(day, o); open(day);
+  });
+  return true;
+}
+$('health').onclick = async () => {
+  let text;
+  try { text = await navigator.clipboard.readText(); } catch { $('hbox').hidden = false; $('hpaste').focus(); return; }
+  if (heart(text)) $('hbox').hidden = true;
+};
+// A one-line box would run the readings together, so take the pasted text directly.
+$('hpaste').onpaste = e => { e.preventDefault(); if (heart(e.clipboardData.getData('text'))) $('hbox').hidden = true; };
+
 // ---------- Typing and tapping ----------
 function grow(k) {
   const m = k.match(/^(f(\d)_|x|c)(\d+)_/); if (!m) return;
@@ -163,7 +191,7 @@ function history() {
     add(parse(d).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }));
     const bar = add(c ? Math.round(c).toLocaleString() + ' cal' : 'No calories', 'bar');
     if (c) { const i = document.createElement('i'); i.style.width = c / max * 55 + '%'; bar.prepend(i); }
-    add(o.wt ? 'Wt ' + o.wt : ''); add([o.wn || (hasLift(o) ? 'Workout' : ''), o.rate ? '★'.repeat(Math.min(5, o.rate)) : ''].filter(Boolean).join('  '), 'w');
+    add(o.wt ? 'Wt ' + o.wt : ''); add(o.hra ? '♥ ' + o.hra : '').title = 'Average heart rate'; add([o.wn || (hasLift(o) ? 'Workout' : ''), o.rate ? '★'.repeat(Math.min(5, o.rate)) : ''].filter(Boolean).join('  '), 'w');
     return b;
   }));
   if (!list.length) $('days').textContent = 'Nothing here yet. Days show up as soon as you write on them.';

@@ -66,6 +66,9 @@ input[type=checkbox]:checked{background:var(--g) url("data:image/svg+xml,%3Csvg 
 .rate .on svg{stroke:var(--on);fill:var(--on)}
 .rate[data-r=mood] .on svg{fill:var(--g1);stroke:var(--on);stroke-width:2}
 .rate[data-r=h2o] .on svg{stroke:#2f7fc1;fill:#5aa9e6}.rate[data-r=rate] .on svg{stroke:#c08a00;fill:#f2bc32}
+details{font-size:15px}summary{min-height:44px;line-height:44px;cursor:pointer;color:var(--soft)}
+details ol{margin:0;padding-left:24px}details li{padding:3px 0}details p{margin:8px 0}
+#hpaste{flex:1;height:40px;border:1px solid var(--line);background:none;padding:0 10px}
 .fh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:15px}.fh h2{margin-right:auto}
 .row{display:grid;border-bottom:1px dashed var(--line)}
 .food .row{grid-template-columns:minmax(0,1fr) repeat(6,48px)}
@@ -90,7 +93,7 @@ input[type=checkbox]:checked{background:var(--g) url("data:image/svg+xml,%3Csvg 
 #sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0}
 #sum div{background:var(--g1);padding:12px 14px}#sum div+div{background:var(--b1)}
 #sum dt{font-size:15px}#sum dd{margin:0;font-size:32px;line-height:1.1;font-weight:600}
-#days button{display:grid;width:100%;text-align:left;gap:2px 14px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);grid-template-columns:120px minmax(0,1fr) 84px minmax(0,1fr)}
+#days button{display:grid;width:100%;text-align:left;gap:2px 14px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);grid-template-columns:120px minmax(0,1fr) 84px 70px minmax(0,1fr)}
 #days .bar{display:flex;align-items:center;gap:8px;white-space:nowrap}#days .bar i{height:16px;background:var(--g);flex:none}
 #days .w{overflow-wrap:anywhere}
 #more{align-self:center}
