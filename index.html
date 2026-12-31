@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food and fitness planner</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A daily food and fitness planner that works without internet.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Planner">
+<meta name="theme-color" content="#4f2d1b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-v="food">
+<header>
+  <div class="nav">
+    <button id="prev" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1><span id="title"></span><input id="pick" type="date" aria-label="Choose a date"></h1>
+    <button id="next" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="today">Today</button>
+  </div>
+  <nav aria-label="Pages">
+    <button data-go="food"><span class="one">Food</span><span class="two">Planner</span></button>
+    <button data-go="fit" class="one">Fitness</button>
+    <button data-go="hist">History</button>
+  </nav>
+</header>
+<p id="tip" hidden>Before you start writing: tap Share, then “Add to Home Screen”, and use the app from that icon. It keeps its own pages, separate from Safari.<button id="tipx">Got it</button></p>
+
+<main id="book">
+  <section class="page" id="food" aria-label="Food">
+    <div class="week" id="week"></div>
+    <div class="top">
+      <label class="box pri">Priorities<textarea data-k="pri" rows="4"></textarea></label>
+      <div class="box">
+        <div class="ln"><label for="slp">Sleep hours</label><input id="slp" data-k="slp" class="u" inputmode="decimal"></div>
+        <div class="ln"><span>Mood</span><div class="rate" data-r="mood"></div></div>
+        <div class="ln"><span>Energy</span><div class="rate" data-r="en"></div></div>
+        <div class="ln"><span>Activity</span><div class="rate" data-r="act"></div></div>
+      </div>
+    </div>
+    <div class="strip">
+      <label>Weight <input data-k="wt" class="u" inputmode="decimal"></label>
+      <label><input type="checkbox" data-k="sf">Sugar free</label>
+      <label><input type="checkbox" data-k="gf">Gluten free</label>
+      <label><input type="checkbox" data-k="df">Dairy free</label>
+      <div class="rate" data-r="h2o"></div>
+    </div>
+    <div id="meals"></div>
+  </section>
+  <div class="rings" aria-hidden="true"></div>
+  <section class="page" id="fit" aria-label="Fitness">
+    <div class="fh"><h2>Fitness track</h2>
+      <label>Weight <input data-k="wt" class="u" inputmode="decimal"></label>
+      <label>Body fat % <input data-k="bf" class="u" inputmode="decimal"></label></div>
+    <div class="strip">
+      <label class="wide">Workout name <input data-k="wn" class="u" id="wn"></label>
+      <label><input type="checkbox" data-k="st">Stretch</label>
+      <label><input type="checkbox" data-k="wu">Warm up</label>
+      <label><input type="checkbox" data-k="cd">Cool down</label>
+    </div>
+    <button id="again" hidden></button>
+    <div id="lift"></div>
+    <div id="cardio"></div>
+    <div class="strip">
+      <span>Rate workout</span><div class="rate" data-r="rate"></div>
+      <label>Weight after <input data-k="wt2" class="u" inputmode="decimal"></label>
+      <label>Body fat % <input data-k="bf2" class="u" inputmode="decimal"></label>
+    </div>
+    <label class="notes">Notes<textarea data-k="note" rows="5"></textarea></label>
+  </section>
+  <section class="page" id="hist" aria-label="History">
+    <h2>History</h2>
+    <dl id="sum"></dl>
+    <div id="days"></div>
+    <button id="more" hidden>Show older days</button>
+    <h2>Backup</h2>
+    <p>Your pages are stored only on this device. Deleting the app deletes them, so save a backup now and then.</p>
+    <div class="strip">
+      <button id="save">Save a backup</button>
+      <button id="load">Restore a backup</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <div id="ask" hidden><p id="askt"></p><button id="yes">Restore</button><button id="no">Cancel</button></div>
+    <p id="off">Getting ready to work without internet…</p>
+  </section>
+</main>
+<div id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
+<script src="app.js"></script>
+</body>
+</html>
